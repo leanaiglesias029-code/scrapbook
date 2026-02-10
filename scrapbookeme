@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Forever Scrapbook 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Dancing+Script:wght@700&display=swap');
+
+  body {
+    font-family: 'Comic Neue', cursive;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='%23ff69b4'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") 16 16, auto;
+    background: #fff0f5;
+  }
+
+  .heart-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+  }
+  .heart {
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.6;
+    animation: floatHeart 15s linear infinite;
+    color: #ff69b4;
+  }
+  @keyframes floatHeart {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100vh) rotate(360deg); }
+  }
+
+  .page {
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  }
+  .polaroid {
+    background: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transform: rotate(-3deg);
+    padding: 15px;
+    border: 10px solid #fff;
+    width: 240px;
+  }
+  .polaroid:hover { transform: rotate(2deg) scale(1.05); }
+
+  .note {
+    background: #fff9c4;
+    box-shadow: 5px 5px 0 #00000020;
+    padding: 15px;
+    transform: rotate(2deg);
+  }
+</style>
+</head>
+<body class="min-h-screen relative overflow-hidden">
+
+<!-- Floating hearts background -->
+<div class="heart-bg" id="hearts"></div>
+
+<!-- Navbar -->
+<nav class="bg-white/80 backdrop-blur-md shadow-lg fixed top-0 w-full z-50 border-b-4 border-pink-300">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="text-3xl font-bold text-pink-500 flex items-center gap-2">
+      💕 Our Scrapbook
+    </div>
+    <div class="flex gap-8 text-xl font-bold text-pink-600">
+      <button onclick="showPage(1)" class="hover:text-pink-400 transition">Home</button>
+      <button onclick="showPage(2)" class="hover:text-pink-400 transition">About Her</button>
+      <button onclick="showPage(3)" class="hover:text-pink-400 transition">About Me</button>
+      <button onclick="showPage(4)" class="hover:text-pink-400 transition">Our Memories</button>
+      <button onclick="showPage(5)" class="hover:text-pink-400 transition">Our Forever</button>
+    </div>
+  </div>
+</nav>
+
+<div class="pt-24 max-w-6xl mx-auto px-6 pb-20">
+
+<!-- PAGE 1 - Home -->
+<div id="page1" class="page">
+  <div class="text-center py-20">
+    <h1 class="text-8xl font-bold text-pink-500 mb-6 tracking-widest" style="font-family: 'Dancing Script', cursive;">
+      To My Forever Love 💖
+    </h1>
+    <p class="text-3xl text-pink-400">October 11, 2025 — the day my world became perfect</p>
+    <div class="mt-16 text-6xl">✨❤️✨</div>
+  </div>
+</div>
+
+<!-- PAGE 2 - About Her -->
+<div id="page2" class="page hidden">
+  <h2 class="text-5xl font-bold text-center text-pink-500 mb-8">About My Babygirl 💕</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="herPhotos"></div>
+  <div class="mt-12">
+    <textarea id="herBio" class="w-full h-40 p-6 rounded-3xl border-4 border-pink-300 text-xl" placeholder="Write something sweet about her..."></textarea>
+    <button onclick="saveBio(2)" class="mt-4 bg-pink-500 text-white px-8 py-3 rounded-full font-bold">Save Note 💌</button>
+  </div>
+  <input type="file" id="herUpload" multiple accept="image/*" class="hidden" onchange="uploadPhotos(2)">
+  <button onclick="document.getElementById('herUpload').click()" class="mt-8 bg-white border-4 border-pink-400 text-pink-500 px-10 py-4 rounded-3xl font-bold">Add her photos 📸</button>
+</div>
+
+<!-- PAGE 3 - About Me -->
+<div id="page3" class="page hidden">
+  <h2 class="text-5xl font-bold text-center text-pink-500 mb-8">About Your Boyfriend 🥰</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="myPhotos"></div>
+  <div class="mt-12">
+    <textarea id="myBio" class="w-full h-40 p-6 rounded-3xl border-4 border-pink-300 text-xl" placeholder="Write something sweet about me..."></textarea>
+    <button onclick="saveBio(3)" class="mt-4 bg-pink-500 text-white px-8 py-3 rounded-full font-bold">Save Note 💌</button>
+  </div>
+  <input type="file" id="myUpload" multiple accept="image/*" class="hidden" onchange="uploadPhotos(3)">
+  <button onclick="document.getElementById('myUpload').click()" class="mt-8 bg-white border-4 border-pink-400 text-pink-500 px-10 py-4 rounded-3xl font-bold">Add my photos 📸</button>
+</div>
+
+<!-- PAGE 4 - Memories -->
+<div id="page4" class="page hidden">
+  <h2 class="text-5xl font-bold text-center text-pink-500 mb-8">Our Memories 📷</h2>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8" id="memoryGrid"></div>
+  
+  <div class="mt-12 bg-white p-8 rounded-3xl shadow-xl border-4 border-pink-300">
+    <h3 class="text-3xl font-bold text-pink-500 mb-6">Add a new memory</h3>
+    <input type="file" id="memoryUpload" accept="image/*" class="mb-6">
+    <input id="memoryCaption" type="text" placeholder="Where &amp; when?" class="w-full p-4 rounded-2xl border-4 border-pink-300 text-lg mb-6">
+    <button onclick="addMemory()" class="bg-pink-500 text-white px-12 py-4 rounded-3xl font-bold text-xl">Stick it in the scrapbook 💖</button>
+  </div>
+</div>
+
+<!-- PAGE 5 - Forever Counter -->
+<div id="page5" class="page hidden text-center">
+  <div class="max-w-md mx-auto bg-white rounded-3xl shadow-2xl p-12 border-8 border-pink-400">
+    <h2 class="text-6xl font-bold text-pink-500 mb-8" style="font-family: 'Dancing Script', cursive;">Our Monthsary 💞</h2>
+    
+    <div class="space-y-12">
+      <div>
+        <div class="text-5xl text-pink-400">Months Together</div>
+        <div id="months" class="text-9xl font-bold text-pink-600">4</div>
+      </div>
+      
+      <div>
+        <div class="text-5xl text-pink-400">Days Together</div>
+        <div id="days" class="text-9xl font-bold text-pink-600">122</div>
+      </div>
+      
+      <div>
+        <div class="text-5xl text-pink-400">Hours Together</div>
+        <div id="hours" class="text-9xl font-bold text-pink-600">2949</div>
+      </div>
+    </div>
+
+    <button onclick="endItAll()" class="mt-16 bg-red-600 hover:bg-red-700 text-white text-xl font-bold px-12 py-6 rounded-3xl shadow-lg">
+      End it all 💔
+    </button>
+  </div>
+</div>
+
+</div>
+
+<!-- Global Love Notes -->
+<div class="fixed bottom-8 right-8 bg-white border-4 border-pink-400 rounded-3xl p-6 shadow-2xl max-w-xs" id="notesPanel">
+  <h4 class="font-bold text-pink-500 text-xl mb-4">Love Notes 💌</h4>
+  <div id="notesList" class="space-y-4 max-h-80 overflow-y-auto"></div>
+  <div class="mt-6 flex gap-3">
+    <input id="newNote" placeholder="Write a cute note..." class="flex-1 border-4 border-pink-300 rounded-2xl px-4 py-3">
+    <button onclick="addNote()" class="bg-pink-500 text-white px-8 rounded-2xl">Send ❤️</button>
+  </div>
+</div>
+
+<script>
+// Tailwind script already loaded via CDN
+
+// Create floating hearts
+function createHearts() {
+  const container = document.getElementById('hearts');
+  for (let i = 0; i < 40; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = ['❤️','💗','💖','💕','💞'][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    heart.style.animationDelay = '-' + Math.random() * 20 + 's';
+    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+    container.appendChild(heart);
+  }
+}
+createHearts();
+
+// Page switching
+function showPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  document.getElementById('page'+n).classList.remove('hidden');
+}
+
+// Load from localStorage
+let data = {
+  herPhotos: [],
+  myPhotos: [],
+  memories: [],
+  herBio: "She is the most beautiful, kind, and perfect girl in the world ❤️",
+  myBio: "I'm the luckiest guy alive because she chose me 🥹",
+  notes: []
+};
+
+function loadData() {
+  const saved = localStorage.getItem('scrapbookData');
+  if (saved) data = JSON.parse(saved);
+}
+function saveData() {
+  localStorage.setItem('scrapbookData', JSON.stringify(data));
+}
+
+// Render photos
+function renderPhotos(section) {
+  const container = document.getElementById(section === 2 ? 'herPhotos' : 'myPhotos');
+  container.innerHTML = '';
+  const photos = section === 2 ? data.herPhotos : data.myPhotos;
+  
+  photos.forEach((src, i) => {
+    const div = document.createElement('div');
+    div.className = 'polaroid';
+    div.innerHTML = `<img src="${src}" class="w-full rounded-2xl">`;
+    container.appendChild(div);
+  });
+}
+
+// Upload photos
+function uploadPhotos(section) {
+  const input = document.getElementById(section === 2 ? 'herUpload' : 'myUpload');
+  Array.from(input.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      if (section === 2) data.herPhotos.push(e.target.result);
+      else data.myPhotos.push(e.target.result);
+      saveData();
+      renderPhotos(section);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Save bio
+function saveBio(section) {
+  const ta = document.getElementById(section === 2 ? 'herBio' : 'myBio');
+  if (section === 2) data.herBio = ta.value;
+  else data.myBio = ta.value;
+  saveData();
+  alert("Note saved with all my love 💕");
+}
+
+// Memories
+function renderMemories() {
+  const grid = document.getElementById('memoryGrid');
+  grid.innerHTML = '';
+  data.memories.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'polaroid';
+    div.innerHTML = `
+      <img src="${m.src}" class="w-full rounded-2xl">
+      <div class="text-center mt-4 text-pink-500 font-bold">${m.caption}</div>
+      <div class="text-xs text-center text-gray-400">${m.date}</div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function addMemory() {
+  const fileInput = document.getElementById('memoryUpload');
+  const caption = document.getElementById('memoryCaption').value || "Our moment 💕";
+  
+  if (!fileInput.files[0]) return alert("Please choose a photo first 🥺");
+  
+  const reader = new FileReader();
+  reader.onload = e => {
+    data.memories.push({
+      src: e.target.result,
+      caption: caption,
+      date: new Date().toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'})
+    });
+    saveData();
+    renderMemories();
+    fileInput.value = '';
+    document.getElementById('memoryCaption').value = '';
+    alert("Memory added to our scrapbook! 📸");
+  };
+  reader.readAsDataURL(fileInput.files[0]);
+}
+
+// Love Notes
+function renderNotes() {
+  const list = document.getElementById('notesList');
+  list.innerHTML = '';
+  data.notes.forEach(note => {
+    const div = document.createElement('div');
+    div.className = 'note text-lg';
+    div.innerHTML = `<p>${note.text}</p><div class="text-xs text-right text-pink-400 mt-2">${note.date}</div>`;
+    list.appendChild(div);
+  });
+}
+
+function addNote() {
+  const input = document.getElementById('newNote');
+  if (!input.value) return;
+  data.notes.unshift({
+    text: input.value,
+    date: new Date().toLocaleDateString()
+  });
+  saveData();
+  renderNotes();
+  input.value = '';
+}
+
+// Forever Counter
+function updateCounter() {
+  const start = new Date('2025-10-11');
+  const now = new Date();
+  const diffMs = now - start;
+  
+  const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+  const months = Math.floor(totalDays / 30); // approximate
+  
+  document.getElementById('months').textContent = months;
+  document.getElementById('days').textContent = totalDays;
+  document.getElementById('hours').textContent = totalHours;
+}
+
+// "End it all" button
+function endItAll() {
+  if (confirm("Are you really sure you want to end our forever? 💔")) {
+    localStorage.clear();
+    document.body.innerHTML = `
+      <div class="min-h-screen bg-black flex items-center justify-center text-white text-6xl font-bold">
+        💔 It was beautiful while it lasted...
+      </div>`;
+  }
+}
+
+// Init everything
+window.onload = function() {
+  loadData();
+  
+  // Render everything
+  renderPhotos(2);
+  renderPhotos(3);
+  renderMemories();
+  renderNotes();
+  
+  // Set initial bios
+  document.getElementById('herBio').value = data.herBio;
+  document.getElementById('myBio').value = data.myBio;
+  
+  // Show page 1 by default
+  showPage(1);
+  
+  // Start live counter
+  updateCounter();
+  setInterval(updateCounter, 60000); // update every minute
+};
+</script>
+</body>
+</html>
